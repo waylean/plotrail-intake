@@ -11,7 +11,7 @@ novel-writer 负责写作前铺轨。
 plotrail-intake 负责写完后校验、打磨、入轨。
 ```
 
-独立仓库地址：[waylean/plotrail-intake](https://github.com/waylean/plotrail-intake)
+PlotRail 主仓库：[waylean/plotrail](https://github.com/waylean/plotrail)
 
 ## 为什么做这个 Skill
 
