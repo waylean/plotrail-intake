@@ -4,10 +4,10 @@
 
 `plotrail-intake` 是 PlotRail 系列里的第二个 Skill，专门处理已经写好的小说正文：单章粘贴、旧稿文件夹、别人手写的一大段、AI 已经生成过但还不够好的章节、以及准备继续写之前必须先读懂的前文。
 
-它不急着续写。它先摄取、诊断、校正、精修、学习风格，再把最小必要信息交给 `novel-writer`。
+它不急着续写。它先摄取、诊断、校正、精修、学习风格，再把最小必要信息交给 PlotRail。
 
 ```text
-novel-writer 负责写作前铺轨。
+PlotRail 负责写作前铺轨。
 plotrail-intake 负责写完后校验、打磨、入轨。
 ```
 
@@ -36,7 +36,7 @@ PlotRail 最初解决的是“AI 写长篇容易跑偏”的问题：先建立 c
 - 你有一批旧稿，希望先整理人物、伏笔、时间线和章节状态。
 - 你想让 AI 学习自己的文风，而不是把文章润色成模板腔。
 - 你准备继续写，但希望 AI 先读懂前文，再生成最小续写 brief。
-- 你用 `novel-writer` 写长篇，同时希望另一个 Skill 专门负责写后检查。
+- 你用 PlotRail 写长篇，同时希望另一个 Skill 专门负责写后检查。
 
 ## 当前版本能做什么
 
@@ -46,28 +46,28 @@ PlotRail 最初解决的是“AI 写长篇容易跑偏”的问题：先建立 c
 - 去 AI 味：删掉解释腔、总结腔、模板化高级感，保留作者自己的短硬、粗粝或口语节奏。
 - 风格学习：从作者样章里提取可复用的编辑偏好。
 - 长篇一致性审稿：检查人物状态、秘密知情范围、时间线、伏笔和前后矛盾。
-- 双 Skill 协同：给 `novel-writer` 只传递最小必要信息，避免上下文冗余。
+- 双 Skill 协同：给 PlotRail 只传递最小必要信息，避免上下文冗余。
 
-## 和 PlotRail / novel-writer 的关系
+## 和 PlotRail 的关系
 
-`novel-writer` 和 `plotrail-intake` 是互补关系，不是替代关系。
+PlotRail 和 `plotrail-intake` 是互补关系，不是替代关系。
 
 | 需求 | 推荐 Skill |
 | --- | --- |
-| 从脑洞开始建立长篇项目 | `novel-writer` |
-| 建立 canon、人物、章节合同 | `novel-writer` |
-| 写新章节初稿 | `novel-writer` |
-| 审核写完的章节是否偏离设定 | 两者都可以，项目内优先 `novel-writer` |
+| 从脑洞开始建立长篇项目 | PlotRail |
+| 建立 canon、人物、章节合同 | PlotRail |
+| 写新章节初稿 | PlotRail |
+| 审核写完的章节是否偏离设定 | 两者都可以，项目内优先 PlotRail |
 | 处理已经写好的正文 | `plotrail-intake` |
 | 诊断旧稿、精修单章、学习文风 | `plotrail-intake` |
-| 把旧稿整理给后续续写使用 | `plotrail-intake` -> `novel-writer` |
+| 把旧稿整理给后续续写使用 | `plotrail-intake` -> PlotRail |
 
 协同原则：
 
 ```text
-plotrail-intake 不把整批旧稿直接塞给 novel-writer。
-它先提炼 continuation_brief，再交给 novel-writer。
-novel-writer 只读取 brief 和必要 canon/memory。
+plotrail-intake 不把整批旧稿直接塞给 PlotRail。
+它先提炼 continuation_brief，再交给 PlotRail。
+PlotRail 只读取 brief 和必要 canon/memory。
 ```
 
 ## 安装
@@ -135,7 +135,7 @@ cp -R plotrail/plotrail-intake ~/.codex/skills/plotrail-intake
 - 未解决问题
 - 风格特征
 - 续写前必须保留的约束
-然后生成一个精简 continuation_brief，准备交给 novel-writer。
+然后生成一个精简 continuation_brief，准备交给 PlotRail。
 ```
 
 ## 默认原则
@@ -238,7 +238,7 @@ plotrail-intake/
     refinement-workflow.md
     style-learning.md
     continuity-audit.md
-    novel-writer-handoff.md
+    plotrail-handoff.md
     shared-context.md
 ```
 
